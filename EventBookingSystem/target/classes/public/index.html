@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Booking System</title>
+    <meta name="description" content="Modern event booking system for your university and beyond.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="logo">🎟️ Eventify</div>
+        <div class="nav-links" id="navLinks">
+            <!-- Nav links injected by JS -->
+        </div>
+    </nav>
+    
+    <div id="toast" class="toast"></div>
+
+    <main id="app-content" class="container">
+        <!-- Login View -->
+        <div id="view-login" class="view">
+            <div class="card glass">
+                <h2>Welcome Back</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit">Login</button>
+                    <p class="mt-4" style="font-size:0.9rem">New here? <span class="link" onclick="navigate('register')">Create an account</span></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register View -->
+        <div id="view-register" class="view">
+            <div class="card glass">
+                <h2>Join Eventify</h2>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" minlength="6" required>
+                    </div>
+                    <button type="submit">Register</button>
+                    <p class="mt-4" style="font-size:0.9rem">Already have an account? <span class="link" onclick="navigate('login')">Login</span></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Events List View -->
+        <div id="view-events" class="view">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                <h2>Upcoming Events</h2>
+                <div style="display:flex; gap: 1rem;">
+                    <input type="text" id="searchEvents" placeholder="Search events..." class="glass" style="padding: 0.5rem 1rem; border-radius:20px; color:white; border: 1px solid rgba(255,255,255,0.2); background:transparent; outline:none;">
+                    <button onclick="searchEvents()" style="width: auto; padding: 0.5rem 1rem; border-radius:20px;">Search</button>
+                </div>
+            </div>
+            <div id="eventsGrid" class="events-grid">
+                <!-- Events injected via JS -->
+            </div>
+        </div>
+
+        <!-- User Bookings View -->
+        <div id="view-bookings" class="view">
+            <h2>My Bookings</h2>
+            <div class="glass" style="border-radius:12px; margin-top:2rem; overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Event</th>
+                            <th>Tickets</th>
+                            <th>Amount (Rs.)</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Bookings injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="view-admin" class="view">
+            <h2>Admin Dashboard</h2>
+            <div style="display:flex; gap: 1rem; margin-top:2rem; margin-bottom:2rem;">
+                <button onclick="loadAdminEvents()" style="flex:1">Manage Events</button>
+                <button onclick="loadAdminBookings()" style="flex:1">View All Bookings</button>
+                <button onclick="loadAdminRevenue()" style="flex:1">Revenue Report</button>
+            </div>
+            
+            <div id="adminContent" class="glass" style="padding:2rem; border-radius:16px;">
+                <!-- Admin subviews -->
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"id":3,"userId":2,"eventId":6,"numberOfTickets":1,"totalAmount":299.0,"bookingDate":null,"status":"CONFIRMED","userName":null,"eventName":"JUnit Test Concert"}
